@@ -1,54 +1,60 @@
-#### Task 2 `README.md`
-Run this in PowerShell to write a clean, visual `README.md` inside `DataScience-Task2-UnemploymentAnalysis`:
-
-```powershell
 @'
 # Unemployment Analysis with Python
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![seaborn](https://img.shields.io/badge/seaborn-Visualizations-4C72B0?style=for-the-badge)
-![Status](https://img.shields.io/badge/OIBSIP-Task%202-2EA44F?style=for-the-badge)
+![pandas](https://img.shields.io/badge/pandas-Data%20Wrangling-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![matplotlib](https://img.shields.io/badge/matplotlib-Charts-11557C?style=for-the-badge)
+![seaborn](https://img.shields.io/badge/seaborn-Statistical%20Plots-4C72B0?style=for-the-badge)
+![OIBSIP](https://img.shields.io/badge/Oasis%20Infobyte-Task%202-2EA44F?style=for-the-badge)
 
-> **Oasis Infobyte Data Science Internship (`OIBSIP`)** — Exploring regional patterns, monthly trends, metric correlations, and pre- vs. post-March 2020 unemployment rates in India.
-
----
-
-## Project Overview
-
-This analysis cleans and explores Indian unemployment data (`Unemployment in India.csv`), highlights the highest-unemployment regions and time trends, checks correlations across labour metrics, and compares rates before and from March 2020.
+> **Oasis Infobyte Data Science Internship (`OIBSIP`)** — Exploratory data analysis, regional rankings, time-series tracking, and pre- vs. post-March 2020 unemployment comparisons in India.
 
 ---
 
-## Analysis Pipeline
+## Executive Summary
 
-| Step | What Was Done | Output |
+Using `Unemployment in India.csv` (**740 cleaned records** across **28 regions** from **May 2019 to June 2020**), this project examines how unemployment rates vary across states/regions, months, labour participation/employment metrics, and time periods.
+
+| Key Metric | Value | Takeaway |
+| :--- | :---: | :--- |
+| **Cleaned Records** | `740` rows (`768` raw) | Removed empty/duplicate rows and standardized column names, dates, and numeric fields |
+| **Overall Unemployment Rate** | **Mean `11.79%`** \| **Median `8.35%`** | Right-skewed distribution (`0.00%` min to `76.74%` max, `SD = 10.72%`) |
+| **Highest-Average Regions** | **Tripura (`28.35%`)**, **Haryana (`26.28%`)**, **Jharkhand (`20.58%`)** | Top three regions carry notably elevated average unemployment rates |
+| **Before Mar 2020 (`n = 536`)** | **Mean `9.51%`** \| **Median `7.12%`** | Baseline pre-lockdown period (`max = 34.69%`) |
+| **From Mar 2020 (`n = 204`)** | **Mean `17.77%`** \| **Median `14.52%`** | Sharp surge during the pandemic window (`max = 76.74%`) |
+
+---
+
+## Analytical Workflow
+
+| Stage | Description | Output |
 | :--- | :--- | :--- |
-| **1. Data Cleaning** | Removed blank/duplicate rows, trimmed whitespace, and parsed dates and numeric fields | Clean time-indexed dataset |
-| **2. Regional & Monthly EDA** | Grouped average unemployment rates by region and month | Summary tables & top 10 rankings |
-| **3. Time-Series & Correlation** | Plotted major regions over time and checked correlations across labour metrics | Time-series line chart & correlation heatmap |
-| **4. Period Comparison** | Compared unemployment rates before March 2020 against March 2020 onward | Period comparison chart & summary stats |
+| **1. Data Cleaning** | Stripped extra whitespace from column names and strings, dropped blank/duplicate rows, parsed `Date` (`dayfirst=True`), and cast numeric metrics | Clean `740 × 7` dataset with `Month` & `Month_Name` |
+| **2. Regional & Monthly Aggregation** | Computed mean unemployment rates across all `28` regions and `12` calendar months | Ranked regional & seasonal summaries |
+| **3. Trend & Correlation Analysis** | Plotted top-4 region trajectories over time and checked correlations among unemployment, employment, and labour participation | `timeseries_major_regions.png`, `labour_metrics_heatmap.png` |
+| **4. Period Comparison** | Split observations around **March 1, 2020** (`Before Mar 2020` vs. `From Mar 2020`) and compared summary statistics | `pre_post_covid_comparison.png` |
 
 ---
 
-## Visual Highlights
+## Visual Showcase
 
-### Top Regions & Time Trends
-| Top 10 Regions | Time Series (Top 4 Regions) |
+### Regional Rankings & Temporal Trends
+| Top 10 Regions by Unemployment | Top 4 Regions Over Time |
 | :---: | :---: |
-| ![Top 10 Regions](top10_unemployment_regions.png) | ![Time Series Top 4 Regions](timeseries_major_regions.png) |
+| ![Top 10 Unemployment Regions](top10_unemployment_regions.png) | ![Time Series Major Regions](timeseries_major_regions.png) |
 
-### Correlations & Period Shift
+### Labour Metric Correlations & March 2020 Shift
 | Labour Metrics Correlation | Before vs. From March 2020 |
 | :---: | :---: |
-| ![Correlation Heatmap](labour_metrics_heatmap.png) | ![Before vs From March 2020](pre_post_covid_comparison.png) |
+| ![Labour Metrics Heatmap](labour_metrics_heatmap.png) | ![Pre vs Post March 2020 Comparison](pre_post_covid_comparison.png) |
 
 ---
 
-## Folder Contents
+## Directory Structure
 
 ```text
 DataScience-Task2-UnemploymentAnalysis/
+├── Unemployment in India.csv
 ├── unemployment_analysis.py
 ├── top10_unemployment_regions.png
 ├── timeseries_major_regions.png
